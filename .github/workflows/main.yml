@@ -30,9 +30,10 @@ jobs:
             mv "$SUBDIR"/* project_src/
           fi
 
-      - name: Fix foojay-resolver-convention in settings.gradle.kts
+      - name: Fix Gradle & Kotlin Versions
         run: |
           sed -i '/foojay-resolver-convention/d' project_src/settings.gradle.kts || true
+          sed -i 's/2\.4\.21/2.1.20/g' project_src/build.gradle.kts project_src/gradle/libs.versions.toml || true
 
       - name: Generate Debug Keystore
         run: |
